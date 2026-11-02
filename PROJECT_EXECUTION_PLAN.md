@@ -328,8 +328,8 @@ Antigravity executes the following autonomous workflow:
 | Phase | Milestone Name | Owner | Deliverable & Rubric Focus | Status | Git Branch |
 | :---: | :--- | :---: | :--- | :---: | :--- |
 | **1** | Proposal, Crawler Discovery & Base App Shell | **Aastik Das** | 2-Page Proposal (5 papers), config, polite crawler, UI shell | ✅ Completed | `feat/proposal-foundation` |
-| **2** | Ingestion Pipeline, Chunking & EDA Notebook | **Jyoti** | Downloader, PyMuPDF, Chunker, EDA Notebook, Admin UI | ⬜ Ready | `feat/phase2-ingestion-eda-admin` |
-| **3** | Vector Store (FAISS) & Mid-Term Demo | **Aastik Das** | Embeddings, FAISS Index, Retriever, Chat UI, Mid-term slides | ⬜ Ready | `feat/phase3-vector-midterm` |
+| **2** | Ingestion Pipeline, Chunking & EDA Notebook | **Jyoti** | Downloader, PyMuPDF, Chunker, EDA Notebook, Admin UI | ✅ Completed | `jyoti/data-ingestion` |
+| **3** | Vector Store (FAISS) & Mid-Term Demo | **Aastik Das** | Embeddings, FAISS Index, Retriever, Chat UI, Mid-term slides | ✅ Completed | `aastik` |
 | **4** | Gemini RAG Engine & Guardrails | **Jyoti** | Grounded Generation, Refusal Engine, Colab Fine-tuning notebook | ⬜ Ready | `feat/phase4-rag-guardrails` |
 | **5** | 200 Q&A Evaluation, Ablations & Tests | **Aastik Das** | 200 Q&A benchmark, Ablation study, 2 architectures, Pytest | ⬜ Ready | `feat/phase5-evaluation-ablations` |
 | **6** | IEEE Report (8-10 pgs), Viva & Release | **Jyoti** | IEEE Final Report, 35+ Viva Q&A, Presentation deck, v1.0.0 | ⬜ Ready | `feat/phase6-ieee-report-viva` |
