@@ -65,3 +65,4 @@ def render_sidebar_status(index_loaded: bool = False, total_chunks: int = 0, tot
         - **Semester**: `{config.SEMESTER}`
         """
     )
+

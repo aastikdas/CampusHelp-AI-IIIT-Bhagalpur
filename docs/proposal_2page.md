@@ -61,3 +61,4 @@ The dataset comprises official, public institute documents collected via a polit
 | **Phase 4: RAG Engine & Guardrails** | Gemini Generator, Citation Guardrails, Colab Fine-Tuning Notebook | **Jyoti** |
 | **Phase 5: Evaluation & Ablations** | 200 Q&A Benchmark, Ablation Studies, Architecture Comparison, Tests | **Aastik Das** |
 | **Phase 6: Final Report & Release** | IEEE 8-10 Page Final Report, 35+ Viva Guide, Submission Package | **Jyoti** |
+
