@@ -17,10 +17,13 @@ env/
 # Project Large Data Files & Indexes
 data/raw/*
 !data/raw/.gitkeep
+!data/raw/IIITBH_*
 data/processed/*
 !data/processed/.gitkeep
+!data/processed/chunks.json
 data/index/*
 !data/index/.gitkeep
+
 
 # Operating System Files
 .DS_Store
