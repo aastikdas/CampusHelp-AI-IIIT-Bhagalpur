@@ -7,6 +7,9 @@ Main Application Entry Point (Streamlit Multi-View Interface).
 import streamlit as st
 from config import config
 from ui.components import render_disclaimer, render_header, render_sidebar_status
+from admin.dashboard import render_admin_dashboard
+from ingestion.download_manager import DownloadManager
+from ingestion.chunker import TextChunker
 
 # Configure page layout and visual identity
 st.set_page_config(
@@ -21,6 +24,14 @@ def main():
     # Render persistent header
     render_header()
 
+    # Load dynamic inventory and chunk counts
+    dm = DownloadManager()
+    chunker = TextChunker()
+    inv_df = dm.get_inventory()
+    total_docs = len(inv_df) if not inv_df.empty else 0
+    chunks = chunker.load_chunks()
+    total_chunks = len(chunks) if chunks else 0
+
     # Sidebar Navigation
     st.sidebar.title("🧭 Navigation")
     app_mode = st.sidebar.radio(
@@ -30,7 +41,7 @@ def main():
     )
 
     # Render system sidebar status
-    render_sidebar_status(index_loaded=False, total_chunks=0, total_docs=0)
+    render_sidebar_status(index_loaded=False, total_chunks=total_chunks, total_docs=total_docs)
 
     # VIEW 1: Student Helpdesk Chatbot
     if app_mode == "🎓 Student Chatbot":
@@ -90,14 +101,15 @@ def main():
             with st.chat_message("user"):
                 st.markdown(user_query)
 
-            # Simulated Phase 1 response placeholder (connected to RAG in Phase 3/4)
+            # Simulated Phase 2 response with corpus awareness
             with st.chat_message("assistant"):
                 response_text = (
-                    f"**CampusHelp AI Pipeline Standby**\n\n"
+                    f"**CampusHelp AI Pipeline (Phase 2 Ingested)**\n\n"
                     f"Received query: *\"{user_query}\"*\n\n"
-                    f"The project is currently in **Phase 1** (Scaffolding & Crawler Discovery). "
-                    f"The document ingestion pipeline (Phase 2) and FAISS vector index (Phase 3) "
-                    f"will connect this interface to real-time grounded generation."
+                    f"The corpus currently has **{total_docs} verified official documents** and "
+                    f"**{total_chunks} sliding-window chunks** ready in the inventory.\n\n"
+                    f"In **Phase 3** (Aastik Das), the FAISS vector index with `all-MiniLM-L6-v2` dense embeddings "
+                    f"will be connected to enable real-time semantic search over these chunks!"
                 )
                 st.markdown(response_text)
                 st.session_state["messages"].append({"role": "assistant", "content": response_text, "sources": []})
@@ -110,33 +122,10 @@ def main():
 
     # VIEW 2: Admin & Pipeline Dashboard
     elif app_mode == "⚙️ Admin & Pipeline Dashboard":
-        st.subheader("⚙️ Administrator & Pipeline Dashboard")
-        st.caption("Manage document ingestion, crawl discovery, index synchronization, and evaluation reports.")
-
-        admin_tabs = st.tabs(["🌐 Crawler Discovery", "📂 Document Management", "📈 Evaluation & Reports"])
-
-        with admin_tabs[0]:
-            st.markdown("#### 🌐 IIIT Bhagalpur Web Crawler Discovery")
-            st.write(f"**Target Host**: `{config.BASE_URL}` (Polite Crawl Delay: {config.CRAWL_DELAY_SECONDS}s)")
-
-            if st.button("🔍 Run Dry-Run URL Discovery"):
-                with st.spinner("Inspecting seed URLs and robots.txt..."):
-                    from crawler.discover import URLDiscoverer
-                    discoverer = URLDiscoverer()
-                    items = discoverer.dry_run(max_pages=20)
-                    discoverer.save_discovery_report()
-                    st.success(f"Discovered {len(items)} public resources across IIIT Bhagalpur!")
-                    st.dataframe(items, use_container_width=True)
-
-        with admin_tabs[1]:
-            st.markdown("#### 📂 Manual Document Ingestion")
-            st.info("Phase 2 will enable manual PDF file uploads, PyMuPDF page-by-page extraction, and sliding-window chunking.")
-
-        with admin_tabs[2]:
-            st.markdown("#### 📈 Deep Learning Evaluation & Ablations")
-            st.info("Phase 5 will display the 200 Q&A benchmark metrics (Hit@K, Hallucination Rate, Refusal Accuracy) and ablation graphs.")
+        render_admin_dashboard()
 
 
 if __name__ == "__main__":
     main()
+
 

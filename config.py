@@ -6,10 +6,14 @@ Centralizes all directories, crawling constraints, RAG thresholds, and model par
 
 import os
 from pathlib import Path
-from dotenv import load_dotenv
 
-# Load environment variables from .env file
-load_dotenv()
+try:
+    from dotenv import load_dotenv
+    load_dotenv()
+except ImportError:
+    pass
+
+
 
 # Base Project Paths
 BASE_DIR = Path(__file__).resolve().parent
