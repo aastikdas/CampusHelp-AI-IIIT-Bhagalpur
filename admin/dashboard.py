@@ -80,7 +80,7 @@ def render_admin_dashboard():
             filename = uploaded_file.name
             file_size_kb = len(file_bytes) / 1024
 
-            st.write(f"📄 **Selected File:** `{filename}` ({file_size_kb:.1f} KB)")
+            st.write(f"**Selected File:** `{filename}` ({file_size_kb:.1f} KB)")
 
             # Extraction Preview
             if st.button("🔍 Preview Extraction & Validate PDF"):
@@ -97,11 +97,11 @@ def render_admin_dashboard():
                             st.metric("Total Characters", len(extracted["full_text"]))
                         with m3:
                             if extracted["is_mostly_scanned"]:
-                                st.error("⚠️ Scanned PDF Alert: OCR Required")
+                                st.error("Scanned PDF Alert: OCR Required")
                             else:
                                 st.metric("Scanned Pages", f"{extracted['scanned_pages_count']} / {extracted['total_pages']}")
 
-                        with st.expander("📖 Page-by-Page Extraction Excerpt"):
+                        with st.expander("Page-by-Page Extraction Excerpt"):
                             for p in extracted["pages"][:3]:
                                 st.markdown(f"**Page {p['page_number']}** ({p['char_count']} chars, Scanned: `{p['is_scanned']}`):")
                                 st.text(p["text"][:300] + ("..." if len(p["text"]) > 300 else ""))
@@ -215,7 +215,7 @@ def render_admin_dashboard():
             st.write(f"Displaying **{len(displayed_chunks)}** chunks:")
 
             for i, chunk in enumerate(displayed_chunks[:25]):
-                with st.expander(f"🧩 Chunk {i+1}: {chunk['chunk_id']} — Page {chunk.get('page_number', 1)} ({chunk['char_count']} chars, {chunk['word_count']} words)"):
+                with st.expander(f"Chunk {i+1}: {chunk['chunk_id']} — Page {chunk.get('page_number', 1)} ({chunk['char_count']} chars, {chunk['word_count']} words)"):
                     st.markdown(f"**Document**: `{chunk.get('document_title')}` | **Category**: `{chunk.get('category')}`")
                     st.markdown(f"**Source URL**: [{chunk.get('source_url')}]({chunk.get('source_url')})")
                     st.text_area("Chunk Content:", chunk.get("text", ""), height=120, key=f"chunk_txt_{i}")
@@ -268,7 +268,7 @@ def render_admin_dashboard():
             st.metric("PDF / HTML Split", f"{pdf_count} / {len(inv_df) - pdf_count}")
 
         st.markdown("---")
-        st.markdown("##### 🔬 Exploratory Data Analysis & Baseline Retrieval Model")
+        st.markdown("##### Exploratory Data Analysis & Baseline Retrieval Model")
         st.write(
             "The full statistical analysis, token length distributions, and TF-IDF baseline retrieval model "
             "are codified in `notebooks/01_data_eda_baseline.ipynb`. The notebook satisfies Dr. Mehul Kumar's rubric "
