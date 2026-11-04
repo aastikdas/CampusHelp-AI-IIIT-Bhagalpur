@@ -20,7 +20,7 @@ except ImportError:
     try:
         import fitz
     except ImportError:
-        raise ImportError("PyMuPDF is required. Install via `pip install pymupdf`.")
+        fitz = None
 
 
 class PDFExtractor:
@@ -58,6 +58,8 @@ class PDFExtractor:
                 - is_mostly_scanned: True if >= 50% of pages are flagged as scanned/image-only
                 - metadata: PDF document metadata
         """
+        if fitz is None:
+            raise ImportError("PyMuPDF is required to extract PDF files. Install via `pip install pymupdf`.")
         doc = None
         try:
             if isinstance(file_path_or_bytes, bytes):
