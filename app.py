@@ -1,6 +1,5 @@
 """
 CampusHelp AI — IIIT Bhagalpur Helpdesk Chatbot
-CS 474: Introduction to Deep Learning, Dr. Mehul Kumar, Autumn 2026.
 Main Application Entry Point (Streamlit Multi-View Interface).
 """
 

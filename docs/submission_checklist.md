@@ -87,3 +87,4 @@
   - **Aastik Das**: Phases 1, 3, 5 (Proposal, FAISS Vector Store, 200 QA Benchmark, Ablations, Pytest Suite).
   - **Jyoti**: Phases 2, 4, 6 (Ingestion, Chunking, AnswerGuard, Streamlit Admin, IEEE Final Report).
 - [x] Alternating Git commits and PR merges clearly demonstrating individual contributions.
+

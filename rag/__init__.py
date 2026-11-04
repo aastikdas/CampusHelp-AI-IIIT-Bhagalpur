@@ -1,6 +1,5 @@
 """
 RAG (Retrieval-Augmented Generation) package for CampusHelp AI.
-Course: CS 474: Introduction to Deep Learning, Dr. Mehul Kumar.
 Phase 3 & 4 Deliverables:
 - Embedding Engine & FAISS Vector Store
 - Dense Semantic Retriever & Baseline Comparison

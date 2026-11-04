@@ -1,6 +1,5 @@
 """
 Download Manager and Document Inventory Tracker.
-Course: CS 474: Introduction to Deep Learning, Dr. Mehul Kumar.
 Responsible for safe document acquisition, MIME validation, SHA-256 deduplication,
 and centralized inventory logging in data/reports/document_inventory.csv.
 """

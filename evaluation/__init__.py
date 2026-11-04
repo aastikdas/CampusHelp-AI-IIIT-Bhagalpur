@@ -1,6 +1,5 @@
 """
 Evaluation and benchmark module for CampusHelp AI.
-Course: CS 474: Introduction to Deep Learning, Dr. Mehul Kumar.
 Provides quantitative evaluation metrics (Hit@K, Hallucination Rate, Refusal Accuracy),
 ablation studies, and architecture comparison benchmarks.
 """

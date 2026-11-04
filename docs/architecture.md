@@ -168,3 +168,4 @@ flowchart LR
 * **Polite Rate Limiter**: Crawler strictly limits requests to 1 request per 1.5 seconds with maximum file size capped at 30MB to preserve IIIT Bhagalpur server integrity.
 * **Deterministic Configuration**: All environment parameters, API keys, paths, and model hyperparameters reside in `config.py` with zero hardcoding.
 * **Test Isolation**: 15 automated unit and integration tests (`tests/run_tests.py`) validate crawler compliance, chunk integrity, vector recall, and guardrail enforcement before any code release.
+

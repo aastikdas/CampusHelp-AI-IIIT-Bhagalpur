@@ -1,6 +1,5 @@
 """
 CampusHelp AI — Document Ingestion and Preprocessing Pipeline.
-Course: CS 474: Introduction to Deep Learning, Dr. Mehul Kumar.
 Phase 2 Deliverable: Safe Document Ingestion, PDF/HTML Extractors, and Sliding-Window Chunker.
 """
 

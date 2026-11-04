@@ -1,6 +1,5 @@
 """
 Gemini LLM Generation Engine with Offline / Diagnostic Fallback.
-Course: CS 474: Introduction to Deep Learning, Dr. Mehul Kumar.
 Phase 4 Deliverable: Grounded LLM Generation, Strict Context Injection, and Graceful Offline Mode.
 """
 

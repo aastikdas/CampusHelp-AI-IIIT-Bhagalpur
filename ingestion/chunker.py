@@ -1,6 +1,5 @@
 """
 Sliding-Window Document Chunker.
-Course: CS 474: Introduction to Deep Learning, Dr. Mehul Kumar.
 Implements sentence-boundary-preserving sliding-window chunking (800 chars, 120 overlap).
 Enriches every chunk with granular metadata for precise institutional citation.
 """

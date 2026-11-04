@@ -1,6 +1,5 @@
 """
 Answer Guardrails and Hallucination Detection Engine.
-Course: CS 474: Introduction to Deep Learning, Dr. Mehul Kumar.
 Phase 4 Deliverable: Institutional Refusal, Citation Validation, Hallucination Auditing, and Information Recency.
 """
 

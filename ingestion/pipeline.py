@@ -1,6 +1,5 @@
 """
 Ingestion Pipeline Orchestrator.
-Course: CS 474: Introduction to Deep Learning, Dr. Mehul Kumar.
 Orchestrates downloading/creating raw documents (PDF & HTML), running extractors,
 generating sentence-boundary sliding-window chunks, and updating document inventory.
 """
