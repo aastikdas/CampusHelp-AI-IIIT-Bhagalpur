@@ -204,3 +204,4 @@ class AnswerGuard:
             "recency_audit": recency_audit,
             "passed": citation_audit["is_valid"] and hallucination_audit["risk_level"] != "HIGH",
         }
+

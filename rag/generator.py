@@ -223,3 +223,4 @@ class GeminiGenerator:
         words = text.split(" ")
         for i, word in enumerate(words):
             yield word + (" " if i < len(words) - 1 else "")
+

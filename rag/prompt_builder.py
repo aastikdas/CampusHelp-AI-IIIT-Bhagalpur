@@ -116,3 +116,4 @@ Remember to ground your answer strictly in the context above and cite [Doc-X] ta
         Extracts all [Doc-X] citation tags from a generated response string.
         """
         return sorted(list(set(re.findall(r"\[Doc-\d+\]", response_text))))
+
