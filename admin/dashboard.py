@@ -1,6 +1,5 @@
 """
 Administrator and Ingestion Pipeline Dashboard.
-Course: CS 474: Introduction to Deep Learning, Dr. Mehul Kumar.
 Provides drag-and-drop PDF ingestion, PyMuPDF text preview, scanned document alert,
 document inventory inspection, crawler trigger, and chunk visualization.
 """

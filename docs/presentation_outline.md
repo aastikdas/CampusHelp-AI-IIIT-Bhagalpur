@@ -127,3 +127,4 @@
   * **Aastik Das (50%)**: Phases 1, 3, 5 — Proposal, Core Config, Vector Store (`embeddings.py`, `vector_store.py`), Dense Retriever, 200 QA Benchmark (`evaluate.py`), Ablations & Pytest Suite (`tests/run_tests.py`).
   * **Jyoti (50%)**: Phases 2, 4, 6 — Polite Crawler, PDF/HTML Extractors (`pdf_extractor.py`, `html_extractor.py`), Sliding Chunker, Prompt Builder, Gemini Generator, AnswerGuard, Admin Dashboard, and IEEE Final Report.
 * **Thank You! Questions & Viva Demonstration Welcome.**
+

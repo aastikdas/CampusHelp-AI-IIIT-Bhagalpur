@@ -324,3 +324,4 @@ Our multi-tiered `AnswerGuard` framework enforces rigorous similarity confidence
 [7] E. J. Hu, Y. Shen, P. Wallis, Z. Allen-Zhu, Y. Li, S. Wang, L. Wang, and W. Chen, "LoRA: Low-Rank Adaptation of Large Language Models," in *International Conference on Learning Representations (ICLR)*, 2022.  
 [8] J. Johnson, M. Douze, and H. Jégou, "Billion-Scale Similarity Search with GPUs," *IEEE Transactions on Big Data*, vol. 7, no. 3, pp. 535–547, 2021.  
 [9] Indian Institute of Information Technology Bhagalpur, "Academic Ordinances, Rules, and Curriculum Regulations," Official Web Portal: `https://www.iiitbh.ac.in/`, accessed October 2026.  
+

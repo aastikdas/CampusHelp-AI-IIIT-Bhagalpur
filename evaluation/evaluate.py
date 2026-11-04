@@ -1,6 +1,5 @@
 """
 Automated Evaluation Benchmark Runner for CampusHelp AI.
-Course: CS 474: Introduction to Deep Learning, Dr. Mehul Kumar.
 Evaluates 200 Q&A pairs, performs ablation studies, compares 2 architectures,
 and exports publication-grade CSV reports and Matplotlib charts.
 """

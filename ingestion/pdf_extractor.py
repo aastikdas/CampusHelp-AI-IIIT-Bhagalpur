@@ -1,6 +1,5 @@
 """
 PDF Text Extractor Module using PyMuPDF (fitz).
-Course: CS 474: Introduction to Deep Learning, Dr. Mehul Kumar.
 Extracts clean text page-by-page, retains page indices for citation precision,
 and flags scanned or image-only pages (<50 chars/page) requiring OCR fallback.
 """

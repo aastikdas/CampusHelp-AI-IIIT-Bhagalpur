@@ -1,6 +1,5 @@
 """
 Automated Test Runner for CampusHelp AI.
-Course: CS 474: Introduction to Deep Learning, Dr. Mehul Kumar.
 Runs all unit and integration tests using Python's built-in unittest framework.
 Zero external dependency required.
 """

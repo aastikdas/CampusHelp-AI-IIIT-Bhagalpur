@@ -122,3 +122,4 @@ To satisfy Dr. Mehul Kumar's rubric requiring a technical comparison between at 
 * **Advantages**:
   * Robust to paraphrasing, synonyms, and multi-word semantic equivalence.
   * Paired with AnswerGuard, achieved **0.0% Hallucination Rate** and **100% Citation Precision**.
+

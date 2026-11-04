@@ -217,3 +217,4 @@ In fulfillment of the CS 474 syllabus link (Module 3 & 5), we developed a Google
 1. Integration with IIIT Bhagalpur's official LDAP/SSO authentication for role-based queries (faculty vs student).
 2. Deployment as a containerized FastAPI service on university servers with Redis query caching.
 3. Scheduled night-time incremental web crawling to ingest newly uploaded Senate circulars.
+

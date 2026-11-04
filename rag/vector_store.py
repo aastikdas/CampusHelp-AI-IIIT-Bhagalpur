@@ -1,6 +1,5 @@
 """
 FAISS Vector Store Manager for CampusHelp AI.
-Course: CS 474: Introduction to Deep Learning, Dr. Mehul Kumar.
 Uses FAISS CPU IndexFlatIP with L2-normalized vectors for exact cosine similarity search.
 """
 

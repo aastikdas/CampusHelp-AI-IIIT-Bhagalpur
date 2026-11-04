@@ -1,6 +1,5 @@
 """
 Configuration module for CampusHelp AI (IIIT Bhagalpur Helpdesk RAG Chatbot).
-Course: CS 474: Introduction to Deep Learning, Dr. Mehul Kumar, Autumn 2026.
 Centralizes all directories, crawling constraints, RAG thresholds, and model parameters.
 """
 

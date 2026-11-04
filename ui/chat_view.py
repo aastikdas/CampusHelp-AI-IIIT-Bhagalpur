@@ -1,6 +1,5 @@
 """
 Student Chatbot Interface for CampusHelp AI.
-Course: CS 474: Introduction to Deep Learning, Dr. Mehul Kumar.
 Phase 4: Full Neural RAG Integration, Answer Safety Guardrails, Citation Verification, and Offline Fallback.
 """
 
