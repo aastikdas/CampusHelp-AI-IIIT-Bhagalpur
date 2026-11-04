@@ -1,6 +1,5 @@
 """
 Reusable visual UI components for CampusHelp AI Streamlit Interface.
-Course: CS 474: Introduction to Deep Learning, Dr. Mehul Kumar.
 """
 
 import streamlit as st

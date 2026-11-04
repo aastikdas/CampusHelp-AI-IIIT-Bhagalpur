@@ -1,6 +1,5 @@
 """
 HTML Text and Structure Extractor Module.
-Course: CS 474: Introduction to Deep Learning, Dr. Mehul Kumar.
 Extracts clean, boilerplate-free content from crawled HTML pages using BeautifulSoup4.
 Preserves structural headings (H1-H3), lists, tables, and section hierarchies.
 """

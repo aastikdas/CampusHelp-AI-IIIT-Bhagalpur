@@ -1,6 +1,5 @@
 """
 Strict Institutional Prompt Builder for CampusHelp AI.
-Course: CS 474: Introduction to Deep Learning, Dr. Mehul Kumar.
 Phase 4 Deliverable: Grounded System Prompt, Anti-Prompt Injection, and Citation Formatting.
 """
 

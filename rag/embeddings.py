@@ -1,6 +1,5 @@
 """
 Embeddings Engine for CampusHelp AI.
-Course: CS 474: Introduction to Deep Learning, Dr. Mehul Kumar.
 Uses SentenceTransformers (all-MiniLM-L6-v2) to generate normalized 384-dimensional dense vectors.
 Supports both online downloading and offline/cached loading.
 """

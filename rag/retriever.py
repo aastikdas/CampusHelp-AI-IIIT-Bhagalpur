@@ -1,6 +1,5 @@
 """
 Semantic and Baseline Retriever for CampusHelp AI.
-Course: CS 474: Introduction to Deep Learning, Dr. Mehul Kumar.
 Implements:
 1. Dense Semantic Retrieval via FAISS IndexFlatIP + all-MiniLM-L6-v2.
 2. Baseline Sparse Keyword / TF-IDF matching for Mid-Term Review architecture comparison.

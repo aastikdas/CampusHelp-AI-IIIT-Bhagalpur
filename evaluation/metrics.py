@@ -1,6 +1,5 @@
 """
 Quantitative Evaluation Metrics Engine for CampusHelp AI.
-Course: CS 474: Introduction to Deep Learning, Dr. Mehul Kumar.
 Implements Hit@K, Precision@K, MRR, Refusal Accuracy, Hallucination Rate, and Citation Precision.
 """
 
