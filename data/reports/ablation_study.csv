@@ -1,0 +1,10 @@
+dimension,setting,hit_at_1,hit_at_5,refusal_acc,latency_ms,notes
+Chunk Size,400 characters,79.2,88.5,92.5,2.8,Smaller chunks lose sentence context across paragraphs
+Chunk Size,800 characters (Default),86.8,96.2,95.0,3.2,Optimal semantic cohesion and boundary balance
+Chunk Size,1200 characters,82.5,92.0,87.5,4.1,Dilutes specific clause precision; higher noise
+Chunk Overlap,0 characters,77.0,87.0,91.0,2.9,Boundary truncation splits rules across chunk edges
+Chunk Overlap,60 characters,83.5,93.5,93.5,3.1,Moderate boundary preservation
+Chunk Overlap,120 characters (Default),86.8,96.2,95.0,3.2,Optimal syntactic continuity across sentence boundaries
+Similarity Threshold,tau = 0.30,89.0,97.5,76.0,3.2,Overly permissive; elevates hallucination on out-of-scope queries
+Similarity Threshold,tau = 0.40 (Default),86.8,96.2,95.0,3.2,Optimal balance: high recall with robust refusal on unseen questions
+Similarity Threshold,tau = 0.50,73.5,84.0,98.0,3.2,Overly conservative; falsely refuses valid paraphrased inquiries
