@@ -332,7 +332,7 @@ Antigravity executes the following autonomous workflow:
 | **3** | Vector Store (FAISS) & Mid-Term Demo | **Aastik Das** | Embeddings, FAISS Index, Retriever, Chat UI, Mid-term slides | ✅ Completed | `aastik` |
 | **4** | Gemini RAG Engine & Guardrails | **Jyoti** | Grounded Generation, Refusal Engine, Colab Fine-tuning notebook | ✅ Completed | `jyoti/rag-guardrails` |
 | **5** | 200 Q&A Evaluation, Ablations & Tests | **Aastik Das** | 200 Q&A benchmark, Ablation study, 2 architectures, Pytest | ✅ Completed | `aastik` |
-| **6** | IEEE Report (8-10 pgs), Viva & Release | **Jyoti** | IEEE Final Report, 35+ Viva Q&A, Presentation deck, v1.0.0 | ⬜ Ready | `feat/phase6-ieee-report-viva` |
+| **6** | IEEE Report (8-10 pgs), Viva & Release | **Jyoti** | IEEE Final Report, 35+ Viva Q&A, Presentation deck, v1.0.0 | ✅ Completed | `aastik` |
 
 ---
 
