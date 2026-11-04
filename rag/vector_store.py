@@ -106,6 +106,23 @@ class FAISSVectorStore:
             self.metadata = []
             return False
 
+    def build_index_from_processed_chunks(self) -> int:
+        """Loads chunks from chunks.json, generates embeddings, and saves FAISS index."""
+        from ingestion.chunker import TextChunker
+        from rag.embeddings import EmbeddingEngine
+        chunker = TextChunker()
+        chunks = chunker.load_chunks()
+        if not chunks:
+            logger.warning("No chunks found to index.")
+            return 0
+        texts = [c["text"] for c in chunks]
+        embedder = EmbeddingEngine()
+        embeddings = embedder.embed_chunks(texts)
+        self.build_from_chunks(chunks, embeddings)
+        self.save()
+        logger.info("FAISS vector index rebuilt and saved with %d vectors.", self.index.ntotal)
+        return self.index.ntotal
+
     def search(self, query_vector: np.ndarray, top_k: int = 5) -> List[Dict[str, Any]]:
         """
         Searches the FAISS index with a normalized query vector.

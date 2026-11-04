@@ -224,17 +224,17 @@ def render_admin_dashboard():
                 st.caption(f"Showing first 25 of {len(displayed_chunks)} total chunks.")
 
     # -------------------------------------------------------------
-    # TAB 4: Crawler Discovery
+    # TAB 4: Crawler Discovery & Deep Web Ingestion
     # -------------------------------------------------------------
     with admin_tabs[3]:
-        st.markdown("#### 🌐 IIIT Bhagalpur Web Crawler Discovery")
+        st.markdown("#### 🌐 IIIT Bhagalpur Web Crawler Discovery & Deep Ingestion")
         st.write(f"**Target Host**: `{config.BASE_URL}` (Polite Crawl Delay: {config.CRAWL_DELAY_SECONDS}s)")
 
         col_c1, col_c2 = st.columns(2)
         with col_c1:
-            crawl_max = st.slider("Max Discovery Depth (Pages):", min_value=5, max_value=50, value=15, step=5)
+            crawl_max = st.slider("Max Discovery Pages (Dry Run):", min_value=5, max_value=50, value=15, step=5)
         with col_c2:
-            st.write(f"**Seed Count**: {len(config.SEED_URLS)} official verified endpoints")
+            st.write(f"**Verified Seeds**: {len(config.SEED_URLS)} official portal endpoints")
 
         if st.button("🔍 Execute URL Discovery Dry-Run"):
             with st.spinner("Connecting to IIIT Bhagalpur portal and inspecting robots.txt..."):
@@ -244,6 +244,64 @@ def render_admin_dashboard():
                 discoverer.save_discovery_report()
                 st.success(f"Discovered {len(items)} public resources across IIIT Bhagalpur!")
                 st.dataframe(items, use_container_width=True)
+
+        st.markdown("---")
+        st.markdown("#### 🚀 Deep Recursive Web Crawler (1 to 9 Link Depths & Redirects)")
+        st.caption(
+            "Recursively explores `https://www.iiitbh.ac.in/`, traverses internal sub-links, downloads official PDFs, "
+            "strips HTML boilerplate into clean text, and stores everything in `data/raw/`."
+        )
+
+        col_d1, col_d2 = st.columns(2)
+        with col_d1:
+            deep_depth = st.slider(
+                "Crawl Link Depth (Redirection Levels):",
+                min_value=1,
+                max_value=9,
+                value=3,
+                step=1,
+                help="Traverse from 1 to 9 levels of nested internal links",
+            )
+        with col_d2:
+            deep_pages = st.slider("Max Web Pages to Fetch:", min_value=5, max_value=60, value=25, step=5)
+
+        auto_rebuild = st.checkbox("Automatically rebuild FAISS vector index after crawl", value=True)
+
+        if st.button("🌐 Start Deep Crawl & Ingest IIIT Bhagalpur Website"):
+            from crawler.deep_crawler import DeepWebsiteCrawler
+            from ingestion.pipeline import IngestionPipeline
+            from rag.vector_store import FAISSVectorStore
+
+            progress_bar = st.progress(0.0)
+            status_text = st.empty()
+
+            def on_progress(current, total, url):
+                fraction = min(current / max(total, 1), 1.0)
+                progress_bar.progress(fraction)
+                status_text.text(f"Fetching [{current}/{total}]: {url}")
+
+            with st.spinner("Deep crawler is traversing IIIT Bhagalpur website..."):
+                crawler = DeepWebsiteCrawler(
+                    max_depth=deep_depth,
+                    max_pages=deep_pages,
+                    delay_seconds=0.6,
+                )
+                crawl_res = crawler.crawl(progress_callback=on_progress)
+                progress_bar.progress(1.0)
+                status_text.text("Crawl completed! Processing extracted documents...")
+
+            st.success(f"Successfully scraped **{crawl_res['total_saved']} files** from IIIT Bhagalpur (Depth: {deep_depth})!")
+
+            if auto_rebuild:
+                with st.spinner("Ingesting into sliding-window chunks & rebuilding FAISS index..."):
+                    pipeline = IngestionPipeline()
+                    pipe_res = pipeline.run()
+                    store = FAISSVectorStore()
+                    total_indexed = store.build_index_from_processed_chunks()
+                    st.success(
+                        f"✅ Ingestion complete! Total Chunks: **{pipe_res['total_chunks']}** | Indexed Vectors: **{total_indexed}**"
+                    )
+                    st.rerun()
 
     # -------------------------------------------------------------
     # TAB 5: Pipeline & Baseline Stats

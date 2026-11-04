@@ -355,7 +355,7 @@ A candidate shall be eligible for the award of B.Tech degree if they have:
 
         for file_path in all_files:
             ext = file_path.suffix.lower()
-            if ext not in [".pdf", ".html", ".htm"]:
+            if ext not in [".pdf", ".html", ".htm", ".txt"]:
                 continue
 
             with open(file_path, "rb") as f:
@@ -382,11 +382,28 @@ A candidate shall be eligible for the award of B.Tech degree if they have:
                 page_count = extracted["total_pages"]
                 title = extracted["title"]
                 source_url = f"https://www.iiitbh.ac.in/docs/{file_path.name}"
-            else:
+            elif ext in [".html", ".htm"]:
                 extracted = self.html_extractor.extract(file_path)
                 page_count = 1
                 title = extracted["title"]
                 source_url = extracted["source_url"] or f"https://www.iiitbh.ac.in/{file_path.name}"
+            else:
+                text_content = content.decode("utf-8", errors="ignore")
+                import re
+                title_match = re.search(r"^TITLE:\s*(.+)$", text_content, re.MULTILINE)
+                url_match = re.search(r"^SOURCE_URL:\s*(.+)$", text_content, re.MULTILINE)
+                title = title_match.group(1).strip() if title_match else file_path.stem.replace("web_", "").replace("_", " ").title()
+                source_url = url_match.group(1).strip() if url_match else f"https://www.iiitbh.ac.in/{file_path.name}"
+                extracted = {
+                    "title": title,
+                    "source_url": source_url,
+                    "full_text": text_content,
+                    "pages": [{"page_number": 1, "text": text_content, "char_count": len(text_content), "word_count": len(text_content.split()), "is_scanned": False}],
+                    "total_pages": 1,
+                    "is_mostly_scanned": False,
+                    "scanned_pages_count": 0,
+                }
+                page_count = 1
 
             # Register in inventory
             inv_record = {
