@@ -1,12 +1,15 @@
 """
 Student Chatbot Interface for CampusHelp AI.
 Course: CS 474: Introduction to Deep Learning, Dr. Mehul Kumar.
-Phase 3: Dense Semantic FAISS Retrieval, Confidence Scoring, and Baseline Comparison.
+Phase 4: Full Neural RAG Integration, Answer Safety Guardrails, Citation Verification, and Offline Fallback.
 """
 
 import streamlit as st
 from config import config
 from rag.retriever import Retriever
+from rag.generator import GeminiGenerator
+from rag.answer_guard import AnswerGuard
+from rag.prompt_builder import PromptBuilder
 
 
 def get_retriever() -> Retriever:
@@ -16,12 +19,32 @@ def get_retriever() -> Retriever:
     return st.session_state["retriever_instance"]
 
 
+def get_generator() -> GeminiGenerator:
+    """Singleton getter for GeminiGenerator cached across Streamlit reruns."""
+    if "generator_instance" not in st.session_state:
+        st.session_state["generator_instance"] = GeminiGenerator()
+    return st.session_state["generator_instance"]
+
+
+def get_answer_guard() -> AnswerGuard:
+    """Singleton getter for AnswerGuard cached across Streamlit reruns."""
+    if "guard_instance" not in st.session_state:
+        st.session_state["guard_instance"] = AnswerGuard()
+    return st.session_state["guard_instance"]
+
+
 def render_chat_view():
-    """Renders the interactive student helpdesk chat interface."""
+    """Renders the interactive student helpdesk chat interface with end-to-end RAG."""
     st.subheader("💬 Student Helpdesk Chatbot")
     st.caption("Ask questions regarding courses, B.Tech curriculum, hostel guidelines, fees, or official forms.")
 
     retriever = get_retriever()
+    generator = get_generator()
+    answer_guard = get_answer_guard()
+
+    # System Status Banner in Expander or Caption
+    online_status = "🟢 Gemini Neural LLM: Connected" if generator.is_online() else "🟡 Grounded Diagnostic Mode: Active (Offline Fallback)"
+    st.caption(f"{online_status} &bull; Embedding: `{config.EMBEDDING_MODEL_NAME}` &bull; Index: FAISS FlatIP &bull; Top-K: `{config.TOP_K_RETRIEVAL}`")
 
     # Quick Suggestion Chips
     st.markdown("**Suggested Quick Inquiries:**")
@@ -48,11 +71,13 @@ def render_chat_view():
                 "content": (
                     "Hello! I am **CampusHelp AI**, an official-document-grounded helpdesk assistant "
                     "for **IIIT Bhagalpur**.\n\n"
-                    "I am powered by **Dense Semantic Retrieval** (`all-MiniLM-L6-v2`) and **FAISS Vector Search**. "
-                    "Ask any question regarding curriculum, hostel rules, academic ordinances, or admissions!"
+                    "I am powered by **Retrieval-Augmented Generation (RAG)** with dense vector search "
+                    "and strict **institutional safety guardrails**. Ask any question regarding curriculum, "
+                    "hostel rules, academic ordinances, or admissions!"
                 ),
                 "sources": [],
                 "scores": [],
+                "audit": None,
             }
         ]
 
@@ -60,18 +85,46 @@ def render_chat_view():
     for msg in st.session_state["messages"]:
         with st.chat_message(msg["role"]):
             st.markdown(msg["content"])
+
+            # Render Guardrail Audit Badge if available
+            audit = msg.get("audit")
+            if audit:
+                with st.expander("🛡️ Answer Safety & Citation Audit"):
+                    a_col1, a_col2, a_col3 = st.columns(3)
+                    with a_col1:
+                        c_info = audit.get("citation_audit", {})
+                        if c_info.get("is_valid", True):
+                            st.success(f"✅ Citations Valid ({len(c_info.get('valid_citations', []))})")
+                        else:
+                            st.warning(f"⚠️ Hallucinated Citations: {c_info.get('hallucinated_citations')}")
+                    with a_col2:
+                        h_info = audit.get("hallucination_audit", {})
+                        risk = h_info.get("risk_level", "LOW")
+                        if risk == "LOW":
+                            st.success("🟢 Factual Risk: LOW")
+                        elif risk == "MEDIUM":
+                            st.warning("🟡 Factual Risk: MEDIUM")
+                        else:
+                            st.error("🔴 Factual Risk: HIGH")
+                    with a_col3:
+                        r_info = audit.get("recency_audit", {})
+                        st.info(f"📅 {r_info.get('recency_label', 'Verified Session')}")
+
+            # Sources expander
             if msg.get("sources"):
-                with st.expander(f"📌 Sources & Evidentiary Chunks ({len(msg['sources'])} retrieved)"):
+                with st.expander(f"📌 Official Sources & Evidentiary Chunks ({len(msg['sources'])} retrieved)"):
                     for idx, src in enumerate(msg["sources"], start=1):
                         score = src.get("score", 0.0)
                         score_badge = f"`Score: {score:.3f}`"
                         st.markdown(
-                            f"**{idx}. {src.get('title', 'Document')}** (Page {src.get('page', 1)}) — {score_badge}\n\n"
+                            f"**[Doc-{idx}] {src.get('title', 'Document')}** (Page {src.get('page', 1)}) — {score_badge}\n\n"
                             f"> *\"{src.get('snippet', '')}\"*\n\n"
                             f"🔗 [Verify Official Document]({src.get('url', config.BASE_URL)})\n---"
                         )
+
+            # Mid-term comparison expander
             if msg.get("comparison"):
-                with st.expander("🔬 Mid-Term Review: Semantic Dense vs Keyword Baseline"):
+                with st.expander("🔬 Architecture Comparison: Semantic Dense vs Keyword Baseline"):
                     comp = msg["comparison"]
                     c_col1, c_col2 = st.columns(2)
                     with c_col1:
@@ -98,52 +151,66 @@ def render_chat_view():
             st.markdown(user_query)
 
         with st.chat_message("assistant"):
-            with st.spinner("Searching official IIIT Bhagalpur vector index..."):
-                # Semantic search
+            with st.spinner("Retrieving official documents & synthesizing grounded answer..."):
+                # Step 1: Semantic Dense Retrieval
                 retrieved_chunks = retriever.retrieve(user_query, top_k=config.TOP_K_RETRIEVAL)
                 comparison = retriever.compare_semantic_vs_baseline(user_query, top_k=3)
 
+                # Step 2: Format sources for citation display
                 sources = []
                 for c in retrieved_chunks:
                     sources.append({
-                        "title": c["document_title"],
-                        "page": c["page_number"],
-                        "url": c["source_url"],
-                        "score": round(c["score"], 3),
-                        "snippet": c["text"][:240].strip() + "...",
+                        "title": c.get("document_title", "Document"),
+                        "page": c.get("page_number", 1),
+                        "url": c.get("source_url", config.BASE_URL),
+                        "score": round(float(c.get("score", 0.0)), 3),
+                        "snippet": c.get("text", "")[:240].strip() + "...",
                     })
 
-                if retrieved_chunks:
-                    top_match = retrieved_chunks[0]
-                    # Present the retrieved official evidence
-                    assistant_reply = (
-                        f"Based on the official **IIIT Bhagalpur** documents retrieved from the vector store:\n\n"
-                        f"{top_match['text']}\n\n"
-                        f"---\n"
-                        f"*(Retrieved via FAISS `IndexFlatIP` with Cosine Similarity confidence: `{top_match['score']:.3f}`). "
-                        f"See below for all cited source pages and baseline comparisons.*"
-                    )
-                else:
-                    assistant_reply = (
-                        "I could not find reliable information about this in the currently indexed IIIT Bhagalpur documents. "
-                        "Please check the official website (https://www.iiitbh.ac.in) or contact the relevant institute office."
-                    )
+                # Step 3: Grounded LLM Generation with Answer Guardrails
+                gen_result = generator.generate(user_query, retrieved_chunks)
+                assistant_reply = gen_result["answer"]
+                guard_audit = gen_result.get("guard_audit")
 
+                # Step 4: Render Assistant Response
                 st.markdown(assistant_reply)
 
-                # Expandable citations
+                # Render Guardrail Audit Badge
+                if guard_audit:
+                    with st.expander("🛡️ Answer Safety & Citation Audit"):
+                        a_col1, a_col2, a_col3 = st.columns(3)
+                        with a_col1:
+                            c_info = guard_audit.get("citation_audit", {})
+                            if c_info.get("is_valid", True):
+                                st.success(f"✅ Citations Valid ({len(c_info.get('valid_citations', []))})")
+                            else:
+                                st.warning(f"⚠️ Hallucinated Citations: {c_info.get('hallucinated_citations')}")
+                        with a_col2:
+                            h_info = guard_audit.get("hallucination_audit", {})
+                            risk = h_info.get("risk_level", "LOW")
+                            if risk == "LOW":
+                                st.success("🟢 Factual Risk: LOW")
+                            elif risk == "MEDIUM":
+                                st.warning("🟡 Factual Risk: MEDIUM")
+                            else:
+                                st.error("🔴 Factual Risk: HIGH")
+                        with a_col3:
+                            r_info = guard_audit.get("recency_audit", {})
+                            st.info(f"📅 {r_info.get('recency_label', 'Verified Session')}")
+
+                # Render Sources Expander
                 if sources:
-                    with st.expander(f"📌 Sources & Evidentiary Chunks ({len(sources)} retrieved)"):
+                    with st.expander(f"📌 Official Sources & Evidentiary Chunks ({len(sources)} retrieved)"):
                         for idx, src in enumerate(sources, start=1):
                             st.markdown(
-                                f"**{idx}. {src['title']}** (Page {src['page']}) — `Score: {src['score']}`\n\n"
+                                f"**[Doc-{idx}] {src['title']}** (Page {src['page']}) — `Score: {src['score']}`\n\n"
                                 f"> *\"{src['snippet']}\"*\n\n"
                                 f"🔗 [Verify Official Document]({src['url']})\n---"
                             )
 
-                # Comparison expander for Mid-Term Review demonstration
+                # Render Comparison Expander
                 if comparison:
-                    with st.expander("🔬 Mid-Term Review: Semantic Dense vs Keyword Baseline"):
+                    with st.expander("🔬 Architecture Comparison: Semantic Dense vs Keyword Baseline"):
                         c_col1, c_col2 = st.columns(2)
                         with c_col1:
                             st.markdown("**Proposed: Dense FAISS Retrieval**")
@@ -158,11 +225,13 @@ def render_chat_view():
                             else:
                                 st.write("No keyword overlap matches found.")
 
+                # Save to session history
                 st.session_state["messages"].append({
                     "role": "assistant",
                     "content": assistant_reply,
                     "sources": sources,
                     "comparison": comparison,
+                    "audit": guard_audit,
                 })
 
     # Clear Chat History Button
