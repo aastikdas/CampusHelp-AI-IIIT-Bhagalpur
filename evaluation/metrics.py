@@ -125,3 +125,4 @@ def calculate_metrics(results: List[Dict[str, Any]]) -> Dict[str, Any]:
         "citation_precision": round(float(citation_precision), 2),
         "avg_retrieval_latency_ms": round(avg_retrieval_ms, 2),
     }
+
